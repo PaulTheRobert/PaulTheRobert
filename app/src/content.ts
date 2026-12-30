@@ -65,7 +65,7 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 export const experiences = [
-  { organization: 'Business intelligence leadership', role: 'BI team lead', period: 'Current focus', description: 'Leading a BI team and developing enterprise analytics capabilities, data platforms, governance and more effective ways for business users to work with data.', tools: ['Microsoft Fabric', 'Power BI', 'Data architecture', 'Team leadership'] },
+  { organization: 'MAD Engine Global', role: 'BI team lead', period: 'Current role', description: 'Leading a BI team and developing enterprise analytics capabilities, data platforms, governance and more effective ways for business users to work with data.', tools: ['Microsoft Fabric', 'Power BI', 'Data architecture', 'Team leadership'] },
   { organization: 'DCI Donor Services', role: 'Database Report Writer', period: 'Started July 2020', description: 'Designed end-to-end BI solutions, developed paginated reports and authored T-SQL ETL procedures to integrate external and internal data sources.', tools: ['SQL Server', 'SSRS', 'ETL', 'BI'] },
   { organization: 'Fifth Sun', role: 'IT Analyst', period: 'July 2019 – July 2020', description: 'Optimized SQL-driven automation, developed reporting and supported retail electronic data exchange and integration.', tools: ['SQL', 'PowerShell', 'EDI', 'SSIS'] },
   { organization: 'Sun Valley Rice Company', role: 'Business Systems Analyst', period: 'October 2018 – July 2019', description: 'Developed reporting for business users, supported ERP integrations, wrote technical requirements and delivered analytical work with Power BI.', tools: ['Power BI', 'Dynamics NAV', 'SQL', 'Requirements'] },

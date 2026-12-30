@@ -35,6 +35,7 @@ test('all routes and hash deep links', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
     await page.reload();
     await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+    if (path === 'career') await expect(page.getByRole('heading', { name: 'MAD Engine Global', exact: true })).toBeVisible();
   }
   await page.goto('/#/not-a-page');
   await expect(page.getByRole('heading', { name: "That page isn't here." })).toBeVisible();
