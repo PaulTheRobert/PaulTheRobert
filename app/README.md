@@ -1,6 +1,6 @@
 # Portfolio v2
 
-A React + TypeScript single-page portfolio for Paul Robert Davis. This is a new application foundation, not a replacement for the preserved legacy files until the review branch is merged.
+A React + TypeScript single-page portfolio for Paul Robert Davis. This is the current GitHub Pages application; legacy files are preserved separately.
 
 ## Develop
 
@@ -28,6 +28,7 @@ To use an existing Chromium installation for tests, set `PLAYWRIGHT_CHROMIUM_EXE
 - `src/App.tsx` — layout, routing and page components
 - `src/content.ts` — editable content for case studies, career, workshop and field notes
 - `src/Lab.tsx` — synthetic, interactive pitch-location demo
+- `src/MatchingLab.tsx`, `src/matching.ts` — synthetic customer identity matching demo and pure Levenshtein scoring functions
 - `src/styles.css` — responsive design system
 - `public/` — site assets
 - `tests/` — browser smoke and interaction tests
@@ -36,8 +37,8 @@ The previous React/Webpack application remains intact outside this directory (`s
 
 ## Publication review
 
-The career details and documented accomplishments are drawn from the original résumé and a preliminary current-role summary; verify the exact current role, title and employment dates before treating this as an updated résumé. The original employment-project screenshots are not included in the new site. Use only approved, anonymized or synthetic data and examples for public case studies. The baseball lab contains clearly labeled synthetic data and is not connected to a live MLB source. The Bay-inspired hero image is AI-generated editorial imagery, not a personal photograph. Workshop and field-note sections provide a foundation for Paul’s real photography and future entries. The public profile links are carried over from the old website; the old phone and email are deliberately not repeated.
+The career details and documented accomplishments are drawn from the original résumé and a preliminary current-role summary; verify the exact current role, title and employment dates before treating this as an updated résumé. The original employment-project screenshots are not included in the new site. Use only approved, anonymized or synthetic data and examples for public case studies. The baseball lab contains clearly labeled synthetic data and is not connected to a live MLB source. The customer matching lab uses fictional banking and insurance records with deliberately labeled mock customers, not real personal information or the original employer project. The Bay-inspired hero image is AI-generated editorial imagery, not a personal photograph. Workshop and field-note sections provide a foundation for Paul’s real photography and future entries. The public profile links are carried over from the old website; the old phone and email are deliberately not repeated.
 
 ## Review screenshots
 
-[Desktop homepage](docs/preview-home.webp) · [Mobile homepage](docs/preview-mobile.webp) · [Career](docs/preview-career.webp) · [MLB Lab](docs/preview-lab.webp)
+[Desktop homepage](docs/preview-home.webp) · [Mobile homepage](docs/preview-mobile.webp) · [Career](docs/preview-career.webp) · [MLB Lab](docs/preview-lab.webp) · [Customer matching lab](docs/preview-matching.webp)
