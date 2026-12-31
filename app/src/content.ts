@@ -15,6 +15,18 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: 'fuzzy-matching',
+    title: 'Matching customers across systems',
+    category: 'Data engineering',
+    summary: 'Finding overlap between separate banking and auto insurance systems using approximate string matching.',
+    result: 'Levenshtein distance',
+    context: 'Redwood Credit Union · BI Developer · 2022',
+    challenge: 'The credit union needed to identify which banking customers also obtained auto insurance through the credit union. Customer information existed in unrelated systems, with names and addresses that could be represented differently.',
+    approach: ['Implemented fuzzy matching logic in SQL using the Levenshtein edit-distance algorithm.', 'Compared names and addresses to identify likely overlap between the two customer populations.'],
+    outcomes: ['Implemented a SQL-based method to compare customer information across disparate systems.', 'The interactive lab illustrates the concept with entirely fictional data. Its scores, thresholds and evaluation metrics are demonstration results, not measured outcomes from the original project.'],
+    tools: ['SQL Server', 'Levenshtein distance', 'Entity resolution', 'Data integration'],
+  },
+  {
     slug: 'sql-performance',
     title: 'A faster reporting process',
     category: 'Data engineering',
@@ -99,6 +111,7 @@ export const experiences: Experience[] = [
       'Created ad hoc SQL reports and Power BI reports, and modified SQL supporting features of the online banking system.',
     ],
     tools: ['SQL Server', 'SSIS', 'Power BI', 'Fuzzy matching', 'Data integration'],
+    relatedStudies: ['fuzzy-matching'],
   },
   {
     organization: 'Varis LLC',

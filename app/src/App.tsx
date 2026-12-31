@@ -4,6 +4,7 @@ import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-rout
 import { caseStudies, experiences, fieldNotes, workshop, siteLinks } from './content';
 import type { Category } from './content';
 import { BaseballLab } from './Lab';
+import { MatchingLab } from './MatchingLab';
 
 const nav = [
   { to: '/', label: 'Home' },
@@ -154,7 +155,7 @@ function CaseDetail() {
     <Link className="back-link" to="/portfolio">← All case studies</Link>
     <PageIntro eyebrow={study.category} title={study.title} intro={study.summary} />
     <div className="detail-layout">
-      <article className="prose"><section><h2>Business challenge</h2><p>{study.challenge}</p></section><section><h2>Approach</h2><ol>{study.approach.map(x => <li key={x}>{x}</li>)}</ol></section><section><h2>Result</h2><ul>{study.outcomes.map(x => <li key={x}>{x}</li>)}</ul></section></article>
+      <article className="prose">{study.slug === 'fuzzy-matching' && <section className="match-case-cta"><h2>Try the interactive lab</h2><p>Adjust matching thresholds and weights, compare fictional customer records, and inspect the edit-distance algorithm.</p><Link className="button primary" to="/portfolio/fuzzy-matching/demo">Open customer matching lab <span aria-hidden="true">↗</span></Link></section>}<section><h2>Business challenge</h2><p>{study.challenge}</p></section><section><h2>Approach</h2><ol>{study.approach.map(x => <li key={x}>{x}</li>)}</ol></section><section><h2>Result</h2><ul>{study.outcomes.map(x => <li key={x}>{x}</li>)}</ul></section></article>
       <aside className="side-panel"><p className="eyebrow">Outcome</p><div className="detail-metric">{study.result}</div><hr /><p>{study.context}</p><div className="tags">{study.tools.map(x => <span key={x}>{x}</span>)}</div></aside>
     </div>
   </div>;
@@ -198,7 +199,7 @@ function RouteEffects() {
 
 export default function App() {
   return <><a href="#main-content" className="skip-link" onClick={e => { e.preventDefault(); const main = document.getElementById('main-content'); main?.focus(); main?.scrollIntoView(); }}>Skip to content</a><Header /><RouteEffects /><main id="main-content" tabIndex={-1}><Routes>
-    <Route path="/" element={<Home />} /><Route path="/career" element={<Career />} /><Route path="/portfolio" element={<Portfolio />} /><Route path="/portfolio/:slug" element={<CaseDetail />} />
+    <Route path="/" element={<Home />} /><Route path="/career" element={<Career />} /><Route path="/portfolio" element={<Portfolio />} /><Route path="/portfolio/:slug" element={<CaseDetail />} /><Route path="/portfolio/fuzzy-matching/demo" element={<MatchingLab />} />
     <Route path="/lab" element={<BaseballLab />} /><Route path="/workshop" element={<Workshop />} /><Route path="/workshop/:slug" element={<JournalDetail kind="workshop" />} />
     <Route path="/field-notes" element={<FieldNotes />} /><Route path="/field-notes/:slug" element={<JournalDetail kind="field-notes" />} /><Route path="/about" element={<About />} /><Route path="*" element={<NotFound />} />
   </Routes></main><Footer /></>;
