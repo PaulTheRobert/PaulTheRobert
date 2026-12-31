@@ -116,14 +116,19 @@ function Career() {
       <section className="timeline" aria-label="Career history">
         {experiences.map((job, i) => <article className="timeline-item" key={job.organization}>
           <div className={'timeline-marker' + (i === 0 ? ' current' : '')}></div>
-          <p className="timeline-date">{job.period}</p>
+          <p className="timeline-date">{job.period}{job.location && <span className="timeline-location"> · {job.location}</span>}</p>
           <h2>{job.organization}</h2><h3>{job.role}</h3><p>{job.description}</p>
           <div className="tags">{job.tools.map(tag => <span key={tag}>{tag}</span>)}</div>
+          <details className="career-details">
+            <summary>Selected accomplishments</summary>
+            <ul>{job.highlights.map(highlight => <li key={highlight}>{highlight}</li>)}</ul>
+            {job.relatedStudies && <div className="career-studies">{caseStudies.filter(study => job.relatedStudies?.includes(study.slug)).map(study => <Link className="text-link" key={study.slug} to={`/portfolio/${study.slug}`}>{study.title} →</Link>)}</div>}
+          </details>
         </article>)}
       </section>
       <aside className="career-aside">
         <article className="side-panel"><h2>Areas of focus</h2><ul><li>Enterprise business intelligence</li><li>Microsoft Fabric & Power BI</li><li>SQL & dimensional modeling</li><li>Data integration & architecture</li><li>Business systems & team leadership</li></ul></article>
-        <article className="side-panel"><h2>Education</h2><p><strong>B.S. Business Administration</strong></p><p>Project Management<br />California State University, Chico<br />May 2015</p><p>Outstanding Achievement in Management</p></article>
+        <article className="side-panel"><h2>Education</h2><p><strong>B.S. Business Administration</strong></p><p>Project Management<br />California State University, Chico<br />May 2015</p><p>Outstanding Achievement in Management</p><hr /><p><strong>Certified Associate in Project Management (CAPM)</strong></p><p>Project Management Institute · Earned December 2016</p></article>
       </aside>
     </div>
   </div>;

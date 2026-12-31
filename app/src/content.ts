@@ -64,13 +64,126 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-export const experiences = [
-  { organization: 'MAD Engine Global', role: 'BI team lead', period: 'Current role', description: 'Leading a BI team and developing enterprise analytics capabilities, data platforms, governance and more effective ways for business users to work with data.', tools: ['Microsoft Fabric', 'Power BI', 'Data architecture', 'Team leadership'] },
-  { organization: 'DCI Donor Services', role: 'Database Report Writer', period: 'Started July 2020', description: 'Designed end-to-end BI solutions, developed paginated reports and authored T-SQL ETL procedures to integrate external and internal data sources.', tools: ['SQL Server', 'SSRS', 'ETL', 'BI'] },
-  { organization: 'Fifth Sun', role: 'IT Analyst', period: 'July 2019 – July 2020', description: 'Optimized SQL-driven automation, developed reporting and supported retail electronic data exchange and integration.', tools: ['SQL', 'PowerShell', 'EDI', 'SSIS'] },
-  { organization: 'Sun Valley Rice Company', role: 'Business Systems Analyst', period: 'October 2018 – July 2019', description: 'Developed reporting for business users, supported ERP integrations, wrote technical requirements and delivered analytical work with Power BI.', tools: ['Power BI', 'Dynamics NAV', 'SQL', 'Requirements'] },
-  { organization: 'Mary Ann’s Baking Company', role: 'Systems Manager', period: 'March 2018 – October 2018', description: 'Led an ERP upgrade project, managed system implementation and supported manufacturing and business process improvements.', tools: ['ERP', 'Tableau', 'Project management'] },
-  { organization: 'Rumiano Cheese Company', role: 'ERP Project Manager', period: 'March 2017 – January 2018', description: 'Coordinated ERP implementation, user testing and training across warehouse, manufacturing and inventory workflows.', tools: ['ERP', 'UAT', 'Training'] },
+export type Experience = {
+  organization: string;
+  role: string;
+  period: string;
+  location?: string;
+  description: string;
+  highlights: string[];
+  tools: string[];
+  relatedStudies?: string[];
+};
+
+export const experiences: Experience[] = [
+  {
+    organization: 'MAD Engine Global',
+    role: 'Sr. Power BI Developer',
+    period: 'January 2023 – Present',
+    description: 'Lead a business intelligence team in the apparel industry, developing enterprise analytics capabilities, data platforms, governance and more effective ways for business users to work with data.',
+    highlights: [
+      'Joined as a Power BI Developer and advanced to Sr. Power BI Developer approximately 18 months later as the BI team expanded.',
+      'Lead a three-person BI team and develop its reporting and data engineering capabilities.',
+      'Work across Microsoft Fabric, Power BI, data architecture, and BI governance to support enterprise analytics.',
+    ],
+    tools: ['Microsoft Fabric', 'Power BI', 'SQL', 'Data architecture', 'Team leadership'],
+  },
+  {
+    organization: 'Redwood Credit Union',
+    role: 'BI Developer',
+    period: 'January – December 2022',
+    description: 'Worked on the data and BI team, supporting reporting, SQL development, legacy platform consolidation, and customer data integration across disparate financial systems.',
+    highlights: [
+      'Supported migration of SSIS packages from SQL Server 2008 R2 and 2012 environments into a consolidated environment.',
+      'Implemented SQL-based fuzzy matching using Levenshtein distance to compare names and addresses across unrelated banking and auto insurance systems and identify overlapping customers.',
+      'Created ad hoc SQL reports and Power BI reports, and modified SQL supporting features of the online banking system.',
+    ],
+    tools: ['SQL Server', 'SSIS', 'Power BI', 'Fuzzy matching', 'Data integration'],
+  },
+  {
+    organization: 'Varis LLC',
+    role: 'Database Programmer',
+    period: '2021 · approximately 6 months',
+    location: 'Roseville, CA',
+    description: 'Developed PowerShell automation to consolidate two legacy SQL Server Reporting Services environments, migrating approximately 300 reports.',
+    highlights: [
+      'Scripted the migration of SSRS reports from 2008 and 2012 environments into a consolidated environment.',
+      'Automated migration of report definitions, data sources, subscriptions, folder structures, and security settings.',
+    ],
+    tools: ['PowerShell', 'SSRS', 'SQL Server', 'Migration automation'],
+  },
+  {
+    organization: 'DCI Donor Services',
+    role: 'Database Report Writer',
+    period: 'July 2020 – 2021',
+    location: 'Sacramento, CA',
+    description: 'Developed business intelligence solutions on a new team focused on organizational change and process improvement, including executive-facing reporting and T-SQL ETL.',
+    highlights: [
+      'Created SQL ad hoc reports, SSRS paginated reports, and Power BI dashboards from multiple internal and external data sources.',
+      'Developed a full-stack PowerShell prototype to automate a highly manual medical record review process, including SQL data access, processing, and a user interface.',
+      'The prototype was adopted as the design for an in-house C# implementation.',
+    ],
+    tools: ['T-SQL', 'SSRS', 'Power BI', 'PowerShell', 'ETL'],
+  },
+  {
+    organization: 'Fifth Sun',
+    role: 'IT Analyst',
+    period: 'July 2019 – July 2020',
+    location: 'Chico, CA',
+    description: 'Optimized SQL-driven automation, developed reporting and supported retail electronic data exchange and integration in an office and manufacturing environment.',
+    highlights: [
+      'Reduced the runtime of an automated SQL and PowerShell process from 15 minutes to 45 seconds.',
+      'Developed and optimized SSRS reports and managed high-volume retail EDI integrations under customer service-level agreements.',
+      'Prototyped internal ingestion of retail EDI 852 selling data using SSIS and Java.',
+      'Used Exchange Online PowerShell to remediate a phishing incident across more than 600 mailboxes.',
+    ],
+    tools: ['SQL', 'PowerShell', 'SSRS', 'EDI', 'SSIS', 'Java'],
+    relatedStudies: ['sql-performance', 'retail-integration'],
+  },
+  {
+    organization: 'Sun Valley Rice Company',
+    role: 'Business Systems Analyst',
+    period: 'October 2018 – July 2019',
+    location: 'Arbuckle, CA',
+    description: 'Developed reporting for business users, supported ERP integrations, wrote technical requirements and delivered analytical work with Power BI.',
+    highlights: [
+      'Designed over 40 ad hoc SQL reports for executives, managers and end users; resolved issues in existing SSRS reports.',
+      'Defined requirements and tested a truck-scale integration with Dynamics NAV, helping resolve 18 critical defects before deployment.',
+      'Developed a Power BI analysis to identify and quantify the impact of retaliatory tariffs on rice exports to the EU.',
+      'Configured EDI integrations and documented business and ERP process improvements.',
+    ],
+    tools: ['Power BI', 'Dynamics NAV', 'SQL', 'SSRS', 'EDI', 'UAT'],
+    relatedStudies: ['tariff-analysis'],
+  },
+  {
+    organization: 'Mary Ann’s Baking Company',
+    role: 'Systems Manager',
+    period: 'March – October 2018',
+    location: 'Sacramento, CA',
+    description: 'Led an ERP upgrade project, managed system implementation and supported manufacturing and business process improvements.',
+    highlights: [
+      'Drove the Dynamics NAV upgrade from 2009 R2 to 2017, managing project planning, testing, budgets and coordination with the ERP partner.',
+      'Managed implementation of the RedZone production system and developed a SQL stored procedure to automatically export the daily production schedule from Dynamics NAV.',
+      'Developed Tableau manufacturing reports and coordinated IT infrastructure priorities with the managed services provider.',
+      'Mapped the production material requisition process through discovery sessions with key staff.',
+    ],
+    tools: ['Dynamics NAV', 'SQL Server', 'RedZone', 'Tableau', 'Project management'],
+  },
+  {
+    organization: 'Rumiano Cheese Company',
+    role: 'ERP Project Manager',
+    period: 'March 2017 – January 2018',
+    location: 'Willows, CA',
+    description: 'Coordinated ERP implementation, user testing and training across warehouse, manufacturing and inventory workflows.',
+    highlights: [
+      'Developed 133 test scenarios and facilitated user testing and phased rollouts of receiving, shipping and production functions.',
+      'Trained 9 warehouse employees and more than 30 production warehouse employees on shipping, receiving and inventory transactions.',
+      'Configured ERP integrations for 6 packaging lines and coordinated development of more than 700 production bills of material.',
+      'Coordinated the initial inventory count of 1,500 pallets and approximately 600 SKUs, and refined BarTender labeling integrations.',
+    ],
+    tools: ['Dynamics NAV', 'ERP integration', 'UAT', 'Inventory', 'BarTender'],
+    relatedStudies: ['erp-implementation'],
+  },
 ];
 
 export const workshop = [

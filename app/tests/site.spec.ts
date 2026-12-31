@@ -72,3 +72,26 @@ test('mobile menu, responsive design and no horizontal overflow', async ({ page 
   await page.goto('/#/');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+test('career timeline and expandable accomplishments', async ({ page }) => {
+  await page.goto('/#/career');
+  const jobs = page.locator('.timeline-item');
+  await expect(jobs).toHaveCount(8);
+  await expect(jobs.nth(0)).toContainText('Sr. Power BI Developer');
+  await expect(jobs.nth(0)).toContainText('January 2023 – Present');
+  await expect(jobs.nth(1)).toContainText('Redwood Credit Union');
+  await expect(jobs.nth(1)).toContainText('January – December 2022');
+  await expect(jobs.nth(2)).toContainText('Varis LLC');
+  await expect(jobs.nth(2)).toContainText('approximately 300 reports');
+  await expect(jobs.nth(3)).toContainText('DCI Donor Services');
+  await expect(jobs.nth(1).getByText(/Levenshtein distance/)).not.toBeVisible();
+  await jobs.nth(1).getByText('Selected accomplishments').click();
+  await expect(jobs.nth(1).getByText(/Levenshtein distance/)).toBeVisible();
+  await jobs.nth(2).getByText('Selected accomplishments').click();
+  await expect(jobs.nth(2).getByText(/subscriptions, folder structures, and security settings/)).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await jobs.nth(4).getByText('Selected accomplishments').click();
+  await jobs.nth(4).getByRole('link', { name: /A faster reporting process/ }).click();
+  await expect(page.getByRole('heading', { name: 'A faster reporting process' })).toBeVisible();
+});
