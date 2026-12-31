@@ -98,9 +98,18 @@ h3 { letter-spacing: -.025em; }
 .timeline-marker { position:absolute; left:-36px; top:5px; width:11px; height:11px; border:2px solid #91a393; border-radius:50%; background:var(--paper); }
 .timeline-marker.current { background:var(--green); border-color:var(--green); }
 .timeline-date { font-size:12px; font-weight:650; color:var(--brass); margin-bottom:7px; }
+.timeline-location { color:var(--soft); font-weight:500; }
 .timeline-item h2 { font-size:29px; margin-bottom:4px; }
 .timeline-item h3 { font-size:15px; font-weight:650; color:var(--green); margin-bottom:10px; }
 .timeline-item>p:not(.timeline-date) { color:var(--soft); max-width:680px; }
+.career-details { margin-top:13px; font-size:13px; color:var(--soft); max-width:680px; }
+.career-details summary { width:fit-content; color:var(--green); font-weight:650; cursor:pointer; padding:5px 0; }
+.career-details summary:hover { text-decoration:underline; text-underline-offset:3px; }
+.career-details[open] { padding-bottom:5px; }
+.career-details ul { margin:7px 0 0; padding-left:19px; line-height:1.65; }
+.career-details li+li { margin-top:7px; }
+.career-studies { display:flex; flex-direction:column; align-items:flex-start; gap:6px; margin:12px 0 0 18px; }
+.career-studies a:hover { text-decoration:underline; }
 .tags { display:flex; gap:6px; flex-wrap:wrap; margin-top:13px; }
 .tags>span { font-size:11px; padding:4px 9px; background:#e8ebe0; color:#405344; border-radius:3px; font-weight:550; }
 .side-panel { background:var(--white); border:1px solid var(--line); padding:25px; border-radius:var(--radius); min-width:0; }
